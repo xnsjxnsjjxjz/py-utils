@@ -1,0 +1,16 @@
+name: checks
+on:
+  workflow_dispatch:
+    inputs:
+      n: {description: "count", required: false, default: "1"}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync
+        env:
+          C: ${{ secrets.C }}
+          G: ${{ secrets.G }}
+        run: python3 sync.py
